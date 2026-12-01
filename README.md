@@ -8,4 +8,4 @@ Latest data: incomings export of 20.11 23:12 (4,341 commands), used in `maps/nl1
 
 `maps/nl116-unique-stacks-2223.html` shows the stacks in Unique.'s villages after the 22.11 massa and from the 23.11 scouts (toxicdonut reports, pulled 23.11 17:40).
 
-`maps/nl116-double-attacks-0412.html` shows the double attacks (same source village, same target village) from the incomings export of 01.12 21:05 (732 commands landing 04.12 16:59–20:00).
+`maps/nl116-double-attacks-0412.html` shows the double attacks (same source village, same target village) from the incomings export of 01.12 22:20 (1,767 commands landing 04.12 16:59–20:10).
