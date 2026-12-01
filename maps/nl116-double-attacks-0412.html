@@ -30,6 +30,23 @@ canvas.drag{cursor:grabbing}
 #tip .s{color:var(--ink2)}
 #hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut);background:var(--panel);padding:3px 8px;border-radius:6px;border:.5px solid var(--line)}
 #msg{font-size:12px;color:var(--mut)}
+#main{display:flex;flex:1;min-height:0}
+#main #wrap{flex:1;min-width:0}
+#side{width:400px;flex:none;border-left:.5px solid var(--line);background:var(--panel);overflow:auto;font-size:13px}
+#side .sh{position:sticky;top:0;background:var(--panel);padding:12px 14px 8px;border-bottom:.5px solid var(--line);z-index:1}
+#side h2{font-size:15px;font-weight:500;margin:0 0 6px}
+#side .pl{display:flex;flex-wrap:wrap;gap:6px}
+#side .pl button{font:inherit;font-size:12px;border:.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer}
+#side .pl button.on{border-color:var(--ink);font-weight:500}
+#side .it{padding:9px 14px;border-bottom:.5px solid var(--line);cursor:pointer}
+#side .it:hover,#side .it.sel{background:var(--bg)}
+#side .it.sel{box-shadow:inset 3px 0 0 var(--ink)}
+#side .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#side .tp{font-weight:500}
+#side .tm{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+#side .r2,#side .r3{color:var(--ink2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .tag{display:inline-block;font-size:11px;border:.5px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;color:var(--mut)}
+@media (max-width:820px){#main{flex-direction:column}#main #wrap{min-height:55vh}#side{width:auto;border-left:0;border-top:.5px solid var(--line);max-height:45vh}}
 </style>
 </head>
 <body>
@@ -38,7 +55,7 @@ canvas.drag{cursor:grabbing}
   <h1>Double attacks — same source, same target (04.12)</h1>
   <div class="chips" id="chips"></div>
   <div class="ctl">
-    <label><input type="checkbox" id="att" checked> Incomings</label><select id="mul" style="font:inherit;font-size:13px;padding:4px 8px;border:.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="0" selected>All 34 rams (17 pairs × 2)</option><option value="3">Source villages only</option><option value="4">From front villages (≤10 fields from border)</option></select>
+    <label><input type="checkbox" id="att" checked> Incomings</label><select id="mul" style="font:inherit;font-size:13px;padding:4px 8px;border:.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="0" selected>All 34 rams (17 pairs × 2) · export 01.12 23:18</option><option value="3">Source villages only</option><option value="4">From front villages (≤10 fields from border)</option></select>
     <button class="b" id="zi">Zoom to incomings</button>
     <button class="b" id="zw">Whole map</button>
     <input type="text" id="q" placeholder="Find player, e.g. Pavo" list="pl">
@@ -47,7 +64,7 @@ canvas.drag{cursor:grabbing}
   </div>
 </header>
 <div class="bar"><div class="chips" id="ach"></div><div class="ctl" style="flex:1;min-width:260px"><span>Lands up to</span><input type="range" id="tr" min="0" max="0" step="1" style="flex:1"><span id="tl" style="min-width:64px;font-variant-numeric:tabular-nums;color:var(--ink)"></span></div></div>
-<div id="wrap"><canvas id="c"></canvas><div id="tip"></div><div id="hint">Drag to pan, scroll or pinch to zoom, hover a village for details</div></div>
+<div id="main"><div id="wrap"><canvas id="c"></canvas><div id="tip"></div><div id="hint">Drag to pan, scroll or pinch to zoom, hover a village for details</div></div><aside id="side"></aside></div>
 </div>
 <script>
 const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
@@ -173,24 +190,26 @@ init();
 </script>
 <script>
 (function(){
-  const P=[{"source": "Hey! Listen! (500|384) C35", "attacker": "Unexplainable Miracle.", "target": "031 | UNIQUE (572|501) C55", "player": "Der Eisbär", "n": 2, "first": "17:19:49.287", "last": "17:19:52.799", "gap": 4, "sx": 500, "sy": 384, "tx": 572, "ty": 501}, {"source": "0038 - PP FARM (426|476) C44", "attacker": "klaaz", "target": "023 | UNIQUE (567|502) C55", "player": "Der Eisbär", "n": 2, "first": "19:47:54.047", "last": "19:47:57.745", "gap": 4, "sx": 426, "sy": 476, "tx": 567, "ty": 502}, {"source": "0245 - PP FARM (406|470) C44", "attacker": "klaaz", "target": "0662 Marginus (546|501) C55", "player": "marginus", "n": 2, "first": "19:48:04.753", "last": "19:48:07.645", "gap": 3, "sx": 406, "sy": 470, "tx": 546, "ty": 501}, {"source": "Hey! Listen! (485|413) C44", "attacker": "Unexplainable Miracle.", "target": "Waks on! (379|509) C53", "player": "danielsan10", "n": 2, "first": "19:50:04.348", "last": "19:50:15.024", "gap": 11, "sx": 485, "sy": 413, "tx": 379, "ty": 509}, {"source": "Hey! Listen! (498|426) C44", "attacker": "Unexplainable Miracle.", "target": "0205.GTA6RELEASE (605|522) C56", "player": "Der Eisbär", "n": 2, "first": "19:57:10.382", "last": "19:57:13.462", "gap": 3, "sx": 498, "sy": 426, "tx": 605, "ty": 522}, {"source": "Hey! Listen! (476|440) C44", "attacker": "Unexplainable Miracle.", "target": "0443.GTA6RELEASE (597|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:57:26.510", "last": "19:57:29.402", "gap": 3, "sx": 476, "sy": 440, "tx": 597, "ty": 518}, {"source": "Hey! Listen! (484|428) C44", "attacker": "Unexplainable Miracle.", "target": "0493.GTA6RELEASE (596|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:01.611", "last": "19:58:25.556", "gap": 24, "sx": 484, "sy": 428, "tx": 596, "ty": 518}, {"source": "Hey! Listen! (494|429) C44", "attacker": "Unexplainable Miracle.", "target": "0275.GTA6RELEASE (603|523) C56", "player": "Der Eisbär", "n": 2, "first": "19:58:26.411", "last": "19:58:29.558", "gap": 3, "sx": 494, "sy": 429, "tx": 603, "ty": 523}, {"source": "Hey! Listen! (499|424) C44", "attacker": "Unexplainable Miracle.", "target": "0503.GTA6RELEASE (608|518) C56", "player": "Der Eisbär", "n": 2, "first": "19:58:36.264", "last": "19:58:39.460", "gap": 3, "sx": 499, "sy": 424, "tx": 608, "ty": 518}, {"source": "Hey! Listen! (481|408) C44", "attacker": "Unexplainable Miracle.", "target": "0480.GTA6RELEASE (575|517) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:49.391", "last": "19:58:52.676", "gap": 3, "sx": 481, "sy": 408, "tx": 575, "ty": 517}, {"source": "Hey! Listen! (484|428) C44", "attacker": "Unexplainable Miracle.", "target": "0373.GTA6RELEASE (593|522) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:55.964", "last": "19:58:59.058", "gap": 3, "sx": 484, "sy": 428, "tx": 593, "ty": 522}, {"source": "199 | UNIQUE (562|481) C45", "attacker": "Unique.", "target": "320 | The Upper Class. (427|531) C54", "player": "Surrounded by Peasants.", "n": 2, "first": "19:59:05.167", "last": "19:59:11.063", "gap": 6, "sx": 562, "sy": 481, "tx": 427, "ty": 531}, {"source": "Hey! Listen! (495|416) C44", "attacker": "Unexplainable Miracle.", "target": "0493.GTA6RELEASE (596|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:59:16.006", "last": "19:59:19.237", "gap": 3, "sx": 495, "sy": 416, "tx": 596, "ty": 518}, {"source": "457 | UNIQUE (584|457) C45", "attacker": "Unique.", "target": "246 | Happy Newyear (455|521) C54", "player": "Under The Stairs", "n": 2, "first": "19:59:55.261", "last": "20:00:10.982", "gap": 16, "sx": 584, "sy": 457, "tx": 455, "ty": 521}, {"source": "611 | UNIQUE (583|440) C45", "attacker": "Unique.", "target": "137 | Happy Newyear (464|521) C54", "player": "Under The Stairs", "n": 2, "first": "19:59:56.035", "last": "19:59:57.373", "gap": 1, "sx": 583, "sy": 440, "tx": 464, "ty": 521}, {"source": "593 | UNIQUE (586|442) C45", "attacker": "Unique.", "target": "xxx (457|506) C54", "player": "Under The Stairs", "n": 2, "first": "20:00:00.149", "last": "20:00:13.922", "gap": 14, "sx": 586, "sy": 442, "tx": 457, "ty": 506}, {"source": "Koekkoek Jonguh 121 (460|434) C44", "attacker": "Pavo", "target": "0449.GTA6RELEASE (576|519) C55", "player": "Der Eisbär", "n": 2, "first": "20:08:28.583", "last": "20:08:43.139", "gap": 15, "sx": 460, "sy": 434, "tx": 576, "ty": 519}];
-  const hdr=document.querySelector('header');if(!hdr)return;
-  const btn=document.createElement('button');btn.className='b';btn.textContent='Pairs table';btn.title='List the double attacks with their target player';hdr.appendChild(btn);
-  const box=document.createElement('div');box.id='pairpanel';
-  box.style.cssText='display:none;border-bottom:.5px solid var(--line);background:var(--panel);padding:8px 14px 10px;font-size:13px;color:var(--ink2);max-height:40vh;overflow:auto';
+  const P=[{"source": "Hey! Listen! (500|384) C35", "attacker": "Unexplainable Miracle.", "target": "031 | UNIQUE (572|501) C55", "player": "Der Eisbär", "n": 2, "first": "17:19:49.287", "last": "17:19:52.799", "gap": 4, "fake": false, "sx": 500, "sy": 384, "tx": 572, "ty": 501}, {"source": "0038 - PP FARM (426|476) C44", "attacker": "klaaz", "target": "023 | UNIQUE (567|502) C55", "player": "Der Eisbär", "n": 2, "first": "19:47:54.047", "last": "19:47:57.745", "gap": 4, "fake": false, "sx": 426, "sy": 476, "tx": 567, "ty": 502}, {"source": "0245 - PP FARM (406|470) C44", "attacker": "klaaz", "target": "0662 Marginus (546|501) C55", "player": "marginus", "n": 2, "first": "19:48:04.753", "last": "19:48:07.645", "gap": 3, "fake": true, "sx": 406, "sy": 470, "tx": 546, "ty": 501}, {"source": "Hey! Listen! (485|413) C44", "attacker": "Unexplainable Miracle.", "target": "Waks on! (379|509) C53", "player": "danielsan10", "n": 2, "first": "19:50:04.348", "last": "19:50:15.024", "gap": 11, "fake": false, "sx": 485, "sy": 413, "tx": 379, "ty": 509}, {"source": "Hey! Listen! (498|426) C44", "attacker": "Unexplainable Miracle.", "target": "0205.GTA6RELEASE (605|522) C56", "player": "Der Eisbär", "n": 2, "first": "19:57:10.382", "last": "19:57:13.462", "gap": 3, "fake": false, "sx": 498, "sy": 426, "tx": 605, "ty": 522}, {"source": "Hey! Listen! (476|440) C44", "attacker": "Unexplainable Miracle.", "target": "0443.GTA6RELEASE (597|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:57:26.510", "last": "19:57:29.402", "gap": 3, "fake": false, "sx": 476, "sy": 440, "tx": 597, "ty": 518}, {"source": "Hey! Listen! (484|428) C44", "attacker": "Unexplainable Miracle.", "target": "0493.GTA6RELEASE (596|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:01.611", "last": "19:58:25.556", "gap": 24, "fake": false, "sx": 484, "sy": 428, "tx": 596, "ty": 518}, {"source": "Hey! Listen! (494|429) C44", "attacker": "Unexplainable Miracle.", "target": "0275.GTA6RELEASE (603|523) C56", "player": "Der Eisbär", "n": 2, "first": "19:58:26.411", "last": "19:58:29.558", "gap": 3, "fake": false, "sx": 494, "sy": 429, "tx": 603, "ty": 523}, {"source": "Hey! Listen! (499|424) C44", "attacker": "Unexplainable Miracle.", "target": "0503.GTA6RELEASE (608|518) C56", "player": "Der Eisbär", "n": 2, "first": "19:58:36.264", "last": "19:58:39.460", "gap": 3, "fake": false, "sx": 499, "sy": 424, "tx": 608, "ty": 518}, {"source": "Hey! Listen! (481|408) C44", "attacker": "Unexplainable Miracle.", "target": "0480.GTA6RELEASE (575|517) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:49.391", "last": "19:58:52.676", "gap": 3, "fake": false, "sx": 481, "sy": 408, "tx": 575, "ty": 517}, {"source": "Hey! Listen! (484|428) C44", "attacker": "Unexplainable Miracle.", "target": "0373.GTA6RELEASE (593|522) C55", "player": "Der Eisbär", "n": 2, "first": "19:58:55.964", "last": "19:58:59.058", "gap": 3, "fake": false, "sx": 484, "sy": 428, "tx": 593, "ty": 522}, {"source": "199 | UNIQUE (562|481) C45", "attacker": "Unique.", "target": "320 | The Upper Class. (427|531) C54", "player": "Surrounded by Peasants.", "n": 2, "first": "19:59:05.167", "last": "19:59:11.063", "gap": 6, "fake": false, "sx": 562, "sy": 481, "tx": 427, "ty": 531}, {"source": "Hey! Listen! (495|416) C44", "attacker": "Unexplainable Miracle.", "target": "0493.GTA6RELEASE (596|518) C55", "player": "Der Eisbär", "n": 2, "first": "19:59:16.006", "last": "19:59:19.237", "gap": 3, "fake": false, "sx": 495, "sy": 416, "tx": 596, "ty": 518}, {"source": "457 | UNIQUE (584|457) C45", "attacker": "Unique.", "target": "246 | Happy Newyear (455|521) C54", "player": "Under The Stairs", "n": 2, "first": "19:59:55.261", "last": "20:00:10.982", "gap": 16, "fake": false, "sx": 584, "sy": 457, "tx": 455, "ty": 521}, {"source": "611 | UNIQUE (583|440) C45", "attacker": "Unique.", "target": "137 | Happy Newyear (464|521) C54", "player": "Under The Stairs", "n": 2, "first": "19:59:56.035", "last": "19:59:57.373", "gap": 1, "fake": false, "sx": 583, "sy": 440, "tx": 464, "ty": 521}, {"source": "593 | UNIQUE (586|442) C45", "attacker": "Unique.", "target": "xxx (457|506) C54", "player": "Under The Stairs", "n": 2, "first": "20:00:00.149", "last": "20:00:13.922", "gap": 14, "fake": false, "sx": 586, "sy": 442, "tx": 457, "ty": 506}, {"source": "Koekkoek Jonguh 121 (460|434) C44", "attacker": "Pavo", "target": "0449.GTA6RELEASE (576|519) C55", "player": "Der Eisbär", "n": 2, "first": "20:08:28.583", "last": "20:08:43.139", "gap": 15, "fake": false, "sx": 460, "sy": 434, "tx": 576, "ty": 519}];
+  const side=document.getElementById('side');if(!side)return;
   const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const cnt={};P.forEach(p=>cnt[p.player]=(cnt[p.player]||0)+1);
-  const sum=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(k=>e(k)+' '+cnt[k]).join(' · ');
-  const th='style="text-align:left;font-weight:500;color:var(--ink2);padding:4px 8px;border-bottom:.5px solid var(--line);white-space:nowrap"';
-  const td='style="padding:4px 8px;border-bottom:.5px solid var(--line);white-space:nowrap;color:var(--ink)"';
-  box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px"><b style="font-weight:500;color:var(--ink)">'+P.length+' pairs</b><span>'+sum+'</span><span style="color:var(--mut)">Click a row to zoom to it.</span><button class="b" id="ppclose" style="margin-left:auto">Close</button></div>'+
-    '<table style="border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%"><thead><tr><th '+th+'>Source village</th><th '+th+'>Attacker</th><th '+th+'>Target village</th><th '+th+'>Target player</th><th '+th+'>Rams</th><th '+th+'>First lands</th><th '+th+'>Last lands</th><th '+th+'>Gap (s)</th></tr></thead><tbody>'+
-    P.map((p,i)=>'<tr data-i="'+i+'" style="cursor:pointer"><td '+td+'>'+e(p.source)+'</td><td '+td+'>'+e(p.attacker)+'</td><td '+td+'>'+e(p.target)+'</td><td '+td+'><b style="font-weight:500">'+e(p.player)+'</b></td><td '+td+'>'+p.n+'</td><td '+td+'>'+p.first+'</td><td '+td+'>'+p.last+'</td><td '+td+'>'+p.gap+'</td></tr>').join('')+'</tbody></table>';
-  const wrap=document.getElementById('wrap');wrap.parentNode.insertBefore(box,wrap);
-  let open=false;const tog=v=>{open=v;box.style.display=open?'block':'none';try{resize()}catch(x){}};
-  btn.onclick=()=>tog(!open);box.querySelector('#ppclose').onclick=()=>tog(false);
-  box.querySelector('tbody').addEventListener('click',ev=>{const tr=ev.target.closest('tr');if(!tr)return;const p=P[+tr.dataset.i];
-    try{fitBox(Math.min(p.sx,p.tx)-6,Math.min(p.sy,p.ty)-6,Math.max(p.sx,p.tx)+7,Math.max(p.sy,p.ty)+7)}catch(x){}});
+  const players=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  let filt='',sel=-1;
+  function render(){
+    const list=P.map((p,i)=>[p,i]).filter(([p])=>!filt||p.player===filt);
+    side.innerHTML='<div class="sh"><h2>Double attacks <span class="n">'+list.length+' pairs · '+(list.length*2)+' rams</span></h2>'+
+      '<div class="pl"><button data-p="" class="'+(filt?'':'on')+'">All '+P.length+'</button>'+players.map(k=>'<button data-p="'+e(k)+'" class="'+(filt===k?'on':'')+'">'+e(k)+' '+cnt[k]+'</button>').join('')+'</div></div>'+
+      list.map(([p,i])=>'<div class="it'+(i===sel?' sel':'')+'" data-i="'+i+'"><div class="r1"><span class="tp">'+e(p.player)+'</span><span class="tm">'+p.first.slice(0,8)+' – '+p.last.slice(0,8)+' · '+p.gap+'s</span></div>'+
+        '<div class="r2">→ '+e(p.target)+'</div><div class="r3">'+p.n+'× from '+e(p.source)+' · '+e(p.attacker)+(p.fake?'<span class="tag">tagged fake</span>':'')+'</div></div>').join('');
+  }
+  side.addEventListener('click',ev=>{
+    const b=ev.target.closest('.pl button');if(b){filt=b.dataset.p;render();return}
+    const it=ev.target.closest('.it');if(!it)return;sel=+it.dataset.i;const p=P[sel];render();
+    try{hov=byXY.get(p.tx*1000+p.ty)||null;fitBox(Math.min(p.sx,p.tx)-6,Math.min(p.sy,p.ty)-6,Math.max(p.sx,p.tx)+7,Math.max(p.sy,p.ty)+7)}catch(x){}
+  });
+  render();
+  try{resize();fitAtt()}catch(x){}
 })();
 </script>
 </body>
